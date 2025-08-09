@@ -35,12 +35,33 @@ class ActResult(object):
     def __init__(self, action: Any,
                  observation_elements: dict = None,
                  replay_elements: dict = None,
-                 info: dict = None):
+                 info: dict = None,
+                 gripper_change: bool = False,
+                 gripper_change_twice: bool = False):
         self.action = action
         self.observation_elements = observation_elements or {}
         self.replay_elements = replay_elements or {}
         self.info = info or {}
+        self.gripper_change = gripper_change
+        self.gripper_change_twice = gripper_change_twice
 
+    def to_dict(self):
+        return {
+            'action': self.action,
+            'observation_elements': self.observation_elements,
+            'replay_elements': self.replay_elements,
+            'info': self.info
+        }
+    
+    @staticmethod
+    def from_dict(data: dict):
+        act_result = ActResult(
+            action=data['action'],
+            observation_elements=data['observation_elements'],
+            replay_elements=data['replay_elements'],
+            info=data['info']
+        )
+        return act_result
 
 class Agent(ABC):
 
